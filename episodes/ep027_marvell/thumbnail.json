@@ -1,0 +1,56 @@
+{
+  "main_text": "AIの渋滞を\nほどく会社",
+  "sub_text": "マーベル",
+  "character": "mirai",
+  "expression": "驚き",
+  "accent": "#e5322d",
+  "lines": [
+    {
+      "segments": [
+        {
+          "text": "AIの渋滞を"
+        }
+      ]
+    },
+    {
+      "segments": [
+        {
+          "text": "ほどく会社!?",
+          "color": "#ffe14a"
+        }
+      ]
+    },
+    {
+      "segments": [
+        {
+          "text": "売上"
+        },
+        {
+          "text": "52%増",
+          "color": "#ff3d8b"
+        }
+      ]
+    },
+    {
+      "segments": [
+        {
+          "text": "マーベル",
+          "color": "#ffa94a"
+        },
+        {
+          "text": "の稼ぎ方"
+        }
+      ]
+    }
+  ],
+  "characters": [
+    {
+      "character": "mirai",
+      "expression": "ドヤ顔"
+    },
+    {
+      "character": "hinata",
+      "expression": "驚き"
+    }
+  ]
+}
