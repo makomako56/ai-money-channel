@@ -1,0 +1,56 @@
+{
+  "main_text": "もうけ\n半分以下!?",
+  "sub_text": "テスラ",
+  "character": "mirai",
+  "expression": "驚き",
+  "accent": "#e5322d",
+  "lines": [
+    {
+      "segments": [
+        {
+          "text": "無人タクシー"
+        }
+      ]
+    },
+    {
+      "segments": [
+        {
+          "text": "もうけ"
+        },
+        {
+          "text": "半分以下!?",
+          "color": "#ffe14a"
+        }
+      ]
+    },
+    {
+      "segments": [
+        {
+          "text": "AIに"
+        },
+        {
+          "text": "全力投資",
+          "color": "#ff3d8b"
+        }
+      ]
+    },
+    {
+      "segments": [
+        {
+          "text": "テスラ",
+          "color": "#ffa94a"
+        }
+      ]
+    }
+  ],
+  "characters": [
+    {
+      "character": "mirai",
+      "expression": "冷静"
+    },
+    {
+      "character": "hinata",
+      "expression": "驚き"
+    }
+  ]
+}
