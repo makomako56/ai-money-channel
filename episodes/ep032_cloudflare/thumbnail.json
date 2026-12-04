@@ -1,0 +1,56 @@
+{
+  "main_text": "ネットの鍵が\nAIで危ない!?",
+  "sub_text": "クラウドフレア",
+  "character": "mirai",
+  "expression": "驚き",
+  "accent": "#e5322d",
+  "lines": [
+    {
+      "segments": [
+        {
+          "text": "ネットの“鍵”が"
+        }
+      ]
+    },
+    {
+      "segments": [
+        {
+          "text": "AIで"
+        },
+        {
+          "text": "危ない!?",
+          "color": "#ffe14a"
+        }
+      ]
+    },
+    {
+      "segments": [
+        {
+          "text": "国が"
+        },
+        {
+          "text": "緊急の呼びかけ",
+          "color": "#ff3d8b"
+        }
+      ]
+    },
+    {
+      "segments": [
+        {
+          "text": "クラウドフレア",
+          "color": "#ffa94a"
+        }
+      ]
+    }
+  ],
+  "characters": [
+    {
+      "character": "mirai",
+      "expression": "冷静"
+    },
+    {
+      "character": "hinata",
+      "expression": "驚き"
+    }
+  ]
+}
