@@ -1,0 +1,56 @@
+{
+  "main_text": "日経1665円安\nオープンAIに何が？",
+  "sub_text": "東京エレクトロン",
+  "character": "mirai",
+  "expression": "驚き",
+  "accent": "#e5322d",
+  "lines": [
+    {
+      "segments": [
+        {
+          "text": "日経"
+        },
+        {
+          "text": "1665円安",
+          "color": "#ffe14a"
+        }
+      ]
+    },
+    {
+      "segments": [
+        {
+          "text": "オープンAIに"
+        },
+        {
+          "text": "何が？",
+          "color": "#ff3d8b"
+        }
+      ]
+    },
+    {
+      "segments": [
+        {
+          "text": "日本の会社も急落"
+        }
+      ]
+    },
+    {
+      "segments": [
+        {
+          "text": "東京エレクトロン",
+          "color": "#ffa94a"
+        }
+      ]
+    }
+  ],
+  "characters": [
+    {
+      "character": "mirai",
+      "expression": "冷静"
+    },
+    {
+      "character": "hinata",
+      "expression": "驚き"
+    }
+  ]
+}
