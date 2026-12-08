@@ -64,6 +64,6 @@ jobs:
       actions: read
     uses: ./.github/workflows/factory.yml
     with:
-      episode: ep034_tsmc
+      episode: ep934_thumb_v4_example
       stage: thumbnail
       publish_review: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
