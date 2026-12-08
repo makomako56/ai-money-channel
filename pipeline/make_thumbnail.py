@@ -19,12 +19,48 @@ WIDTH, HEIGHT = 1280, 720
 REQUIRED_FIELDS = {"main_text", "sub_text", "character", "expression", "accent"}
 OPTIONAL_FIELDS = {"sub_character", "sub_expression"}
 V3_FIELDS = {"lines", "characters"}
+V4_REQUIRED_FIELDS = {"design", "topic", "after", "band"}
+V4_OPTIONAL_FIELDS = {"before", "mark", "tag"}
+V4_IGNORED_LEGACY_FIELDS = REQUIRED_FIELDS | OPTIONAL_FIELDS | V3_FIELDS
 COLOR = re.compile(r"#[0-9a-fA-F]{6}\Z")
 EPISODE = re.compile(r"ep[0-9]+_[\w-]+\Z")
 FACE_AREAS = {
     "mirai": [95, 25, 245, 215],
     "hinata": [90, 20, 250, 210],
 }
+
+
+def _validate_v4_text(data, key, minimum, maximum, required=False):
+    value = data.get(key, "")
+    if (not isinstance(value, str) or value != value.strip() or "\n" in value or
+            "\r" in value or not minimum <= len(value) <= maximum):
+        label = f"{minimum}〜{maximum}字"
+        if not required and minimum == 0:
+            label += "（省略可）"
+        raise ValueError(f"v4 の {key} は{label}で指定してください")
+    return value
+
+
+def validate_v4_input(data, style, root):
+    allowed = V4_REQUIRED_FIELDS | V4_OPTIONAL_FIELDS | V4_IGNORED_LEGACY_FIELDS
+    if (not V4_REQUIRED_FIELDS.issubset(data) or not set(data).issubset(allowed) or
+            data.get("design") != "v4"):
+        raise ValueError("v4 の thumbnail.json には design、topic、after、band が必要です")
+    if not isinstance(style, dict) or not isinstance(style.get("font_file"), str):
+        raise ValueError("thumbnail_style.yaml の font_file が必要です")
+    font_url = asset_url(root, style["font_file"])
+    if not font_url.endswith(".woff2"):
+        raise ValueError("サムネのフォントは woff2 が必要です")
+    return {
+        "design": "v4",
+        "topic": _validate_v4_text(data, "topic", 4, 12, required=True),
+        "before": _validate_v4_text(data, "before", 0, 6),
+        "after": _validate_v4_text(data, "after", 1, 6, required=True),
+        "mark": _validate_v4_text(data, "mark", 0, 1),
+        "band": _validate_v4_text(data, "band", 4, 14, required=True),
+        "tag": _validate_v4_text(data, "tag", 0, 8),
+        "font_url": font_url,
+    }
 
 
 def asset_url(root, relative):
@@ -40,6 +76,8 @@ def asset_url(root, relative):
 
 
 def validate_input(data, characters, style, root=ROOT):
+    if isinstance(data, dict) and data.get("design") == "v4":
+        return validate_v4_input(data, style, root)
     if (not isinstance(data, dict) or not REQUIRED_FIELDS.issubset(data) or
             not set(data).issubset(REQUIRED_FIELDS | OPTIONAL_FIELDS | V3_FIELDS)):
         raise ValueError("thumbnail.json には main_text、sub_text、character、expression、accent が必要です")
@@ -228,10 +266,64 @@ body{position:relative;font-family:Maru,sans-serif;font-weight:900;background:#2
 .box{position:absolute;left:30px;transform:skew(-7deg);white-space:nowrap;line-height:1;z-index:2}.box>span{display:inline-block;transform:skew(7deg)}
 .b1{top:34px;background:#fff;padding:12px 24px 16px;font-size:66px;color:#141c3a;border-radius:6px}.b2{top:150px;padding:0 10px;font-size:130px;color:#fff;letter-spacing:-.05em;paint-order:stroke fill;-webkit-text-stroke:20px #141c3a;filter:drop-shadow(0 8px 0 #000)}
 .b3{top:318px;font-size:150px;color:#fff;letter-spacing:-.05em;padding:0 10px;paint-order:stroke fill;-webkit-text-stroke:20px #141c3a;filter:drop-shadow(0 8px 0 #000)}.b4{top:540px;background:#141c3a;border:5px solid #fff;padding:12px 22px 16px;font-size:48px;color:#fff;border-radius:8px}.b4>span>span+span{margin-left:.25em}
-</style><body><div class="card"><div class="grid"></div><div class="glow"></div><img id="person1" class="character main" alt=""><img id="person2" class="character sub-character" alt=""><div id="copy"></div></div><div class="side"><span>ミライ先生の<b>AI</b>マネー教室</span></div></body></html>`, {waitUntil:"load"});
+.v4{position:absolute;inset:0;background:#f7f4ec;color:#17232b;overflow:hidden}.v4-left{position:absolute;left:0;top:0;width:18px;height:720px;background:#24345c}.v4-topic{position:absolute;left:70px;top:42px;font-size:68px;line-height:1.15;white-space:nowrap;z-index:1}.v4-topic:after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:18px;background:#f7b82b;z-index:-1}.v4-numbers{position:absolute;left:70px;right:155px;top:185px;height:330px;display:flex;align-items:center;justify-content:center;gap:34px}.v4-before,.v4-after{display:flex;align-items:baseline;white-space:nowrap;line-height:.9}.v4-before{color:#b8b5ad;font-size:178px}.v4-after{color:#24345c;font-size:250px}.v4-unit{font-size:.48em}.v4-arrow{color:#24345c;font-size:126px;line-height:1}.v4-mark{position:absolute;right:158px;top:164px;width:112px;height:112px;border-radius:50%;background:#f7b82b;display:flex;align-items:center;justify-content:center;font-size:76px;line-height:1;color:#17232b}.v4-bottom{position:absolute;left:70px;right:155px;top:588px;height:82px;display:flex;align-items:center;gap:20px}.v4-band{background:#17232b;color:#fff;padding:10px 24px 14px;font-size:48px;line-height:1;white-space:nowrap}.v4-tag{border:5px solid #17232b;padding:10px 16px 12px;font-size:31px;line-height:1;white-space:nowrap}.v4-channel{position:absolute;right:32px;top:172px;height:330px;writing-mode:vertical-rl;color:#24345c;font-size:28px;line-height:1.25;letter-spacing:.08em;white-space:nowrap}
+</style><body><div id="v3"><div class="card"><div class="grid"></div><div class="glow"></div><img id="person1" class="character main" alt=""><img id="person2" class="character sub-character" alt=""><div id="copy"></div></div><div class="side"><span>ミライ先生の<b>AI</b>マネー教室</span></div></div><div id="v4" class="v4" hidden><div class="v4-left"></div><div id="v4-topic" class="v4-topic" data-check></div><div id="v4-numbers" class="v4-numbers"><div id="v4-before" class="v4-before" data-check></div><div id="v4-arrow" class="v4-arrow" data-check>→</div><div id="v4-after" class="v4-after" data-check></div></div><div id="v4-mark" class="v4-mark" data-check></div><div class="v4-bottom"><div id="v4-band" class="v4-band" data-check></div><div id="v4-tag" class="v4-tag" data-check></div></div><div class="v4-channel" data-check>ミライ先生のAIマネー教室</div></div></body></html>`, {waitUntil:"load"});
     await page.evaluate(async data => {
       const font=new FontFace("Maru",'url("'+data.font_url+'")',{weight:"900"});
       document.fonts.add(await font.load());await document.fonts.ready;
+      if(data.design==="v4"){
+        document.body.style.background="#f7f4ec";
+        document.getElementById("v3").hidden=true;
+        document.getElementById("v4").hidden=false;
+        const setValue=(id,value)=>{const element=document.getElementById(id);element.textContent=value;if(!value)element.hidden=true;return element};
+        const setNumber=(id,value)=>{
+          const element=document.getElementById(id);
+          if(!value){element.hidden=true;return element}
+          const match=value.match(/^([0-9０-９.,]+)(.*)$/u);
+          if(match){
+            const number=document.createElement("span");number.textContent=match[1];element.appendChild(number);
+            if(match[2]){const unit=document.createElement("span");unit.className="v4-unit";unit.textContent=match[2];element.appendChild(unit)}
+          }else{element.textContent=value}
+          return element;
+        };
+        const topic=setValue("v4-topic",data.topic);
+        const before=setNumber("v4-before",data.before);
+        const arrow=document.getElementById("v4-arrow");
+        const after=setNumber("v4-after",data.after);
+        const mark=setValue("v4-mark",data.mark);
+        const band=setValue("v4-band",data.band);
+        const tag=setValue("v4-tag",data.tag);
+        if(!data.before){arrow.hidden=true;document.getElementById("v4-numbers").style.justifyContent="center"}
+        const fit=(element,minimum,maxWidth,maxHeight=Infinity,unitRatio=null)=>{
+          if(element.hidden)return;
+          let size=parseFloat(getComputedStyle(element).fontSize);
+          const unit=element.querySelector(".v4-unit");
+          while((element.getBoundingClientRect().width>maxWidth||element.getBoundingClientRect().height>maxHeight)&&size>minimum){
+            size=Math.max(minimum,size-2);element.style.fontSize=size+"px";
+            if(unit&&unitRatio)unit.style.fontSize=(size*unitRatio)+"px";
+          }
+          const rect=element.getBoundingClientRect();
+          if(rect.width>maxWidth||rect.height>maxHeight)throw new Error("文字を枠内に縮小できません: "+element.textContent);
+        };
+        fit(topic,42,900,100);
+        if(data.before)fit(before,82,350,260,.48);
+        fit(after,100,data.before?430:700,300,.48);
+        fit(band,30,data.tag?710:940,72);
+        fit(tag,22,280,68);
+        await new Promise(resolve=>requestAnimationFrame(()=>resolve()));
+        const visible=[...document.querySelectorAll("#v4 [data-check]:not([hidden])")];
+        const rects=visible.map(element=>{const rect=element.getBoundingClientRect();return {name:element.textContent,x1:rect.left,y1:rect.top,x2:rect.right,y2:rect.bottom}});
+        const overflow=rects.filter(rect=>rect.x1<18||rect.x2>1260||rect.y1<0||rect.y2>720);
+        if(overflow.length)throw new Error("文字のはみ出しを検出: "+overflow.map(rect=>rect.name).join(", "));
+        const intersects=(a,b)=>a.x1<b.x2-3&&b.x1<a.x2-3&&a.y1<b.y2-3&&b.y1<a.y2-3;
+        const overlaps=[];
+        rects.forEach((rect,index)=>rects.slice(index+1).forEach(other=>intersects(rect,other)&&overlaps.push(rect.name+" × "+other.name)));
+        if(overlaps.length)throw new Error("文字の重なりを検出: "+overlaps.join(", "));
+        const timeCorner={x1:1100,y1:610,x2:1280,y2:720};
+        const unsafe=rects.filter(rect=>intersects(rect,timeCorner));
+        if(unsafe.length)throw new Error("再生時間欄との重なりを検出: "+unsafe.map(rect=>rect.name).join(", "));
+        return;
+      }
       const fallback=[...data.main_lines.map(text=>[{text,color:null}]),[{text:data.sub_text,color:data.accent}]];
       const lines=data.lines || fallback;
       const copy=document.getElementById("copy");
