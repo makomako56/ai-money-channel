@@ -1,0 +1,56 @@
+{
+  "main_text": "AIおもちゃ消えた\n本当の稼ぎ頭は",
+  "sub_text": "アマゾン",
+  "character": "mirai",
+  "expression": "驚き",
+  "accent": "#e5322d",
+  "lines": [
+    {
+      "segments": [
+        {
+          "text": "AIおもちゃが"
+        },
+        {
+          "text": "消えた!?",
+          "color": "#ffe14a"
+        }
+      ]
+    },
+    {
+      "segments": [
+        {
+          "text": "子どもに"
+        },
+        {
+          "text": "危ない?",
+          "color": "#ff3d8b"
+        }
+      ]
+    },
+    {
+      "segments": [
+        {
+          "text": "本当の稼ぎ頭は通販じゃない"
+        }
+      ]
+    },
+    {
+      "segments": [
+        {
+          "text": "アマゾン",
+          "color": "#ffa94a"
+        }
+      ]
+    }
+  ],
+  "characters": [
+    {
+      "character": "mirai",
+      "expression": "ドヤ顔"
+    },
+    {
+      "character": "hinata",
+      "expression": "驚き"
+    }
+  ]
+}
