@@ -1,0 +1,56 @@
+{
+  "main_text": "AIでゲーム作り\n子どもが作り手に",
+  "sub_text": "ロブロックス",
+  "character": "mirai",
+  "expression": "驚き",
+  "accent": "#e5322d",
+  "lines": [
+    {
+      "segments": [
+        {
+          "text": "AIでゲームが"
+        },
+        {
+          "text": "作れる!?",
+          "color": "#ffe14a"
+        }
+      ]
+    },
+    {
+      "segments": [
+        {
+          "text": "子どもが"
+        },
+        {
+          "text": "作り手に",
+          "color": "#ff3d8b"
+        }
+      ]
+    },
+    {
+      "segments": [
+        {
+          "text": "遊ぶ人が作るゲームの遊び場"
+        }
+      ]
+    },
+    {
+      "segments": [
+        {
+          "text": "ロブロックス",
+          "color": "#ffa94a"
+        }
+      ]
+    }
+  ],
+  "characters": [
+    {
+      "character": "mirai",
+      "expression": "ドヤ顔"
+    },
+    {
+      "character": "hinata",
+      "expression": "キラキラ"
+    }
+  ]
+}
