@@ -71,6 +71,50 @@ class ThumbnailTests(unittest.TestCase):
         self.assertEqual(result["character_faces"],
                          [[95, 25, 245, 215], [90, 20, 250, 210]])
 
+    def test_v4_input_validation_ignores_legacy_character_fields(self):
+        data = {
+            "design": "v4", "topic": "TSMCのアリゾナ工場", "before": "",
+            "after": "5つ目", "mark": "！", "band": "スマホの頭脳は誰が作る？",
+            "tag": "12/4 起工式", "character": "not-used", "lines": [],
+        }
+        result = validate_input(data, {}, self.style, self.root)
+        self.assertEqual(result["design"], "v4")
+        self.assertEqual(result["after"], "5つ目")
+        self.assertNotIn("character_urls", result)
+
+    def test_v4_length_validation(self):
+        data = {"design": "v4", "topic": "食料品の消費税", "before": "8%",
+                "after": "1%", "mark": "？", "band": "年収別にいくら変わる？",
+                "tag": "参院で審議中"}
+        for changed in (
+                {"topic": "短い"}, {"topic": "長" * 13}, {"before": "1" * 7},
+                {"after": ""}, {"after": "1" * 7}, {"mark": "！？"},
+                {"band": "短い"}, {"band": "長" * 15}, {"tag": "長" * 9},
+                {"topic": " 食料品の消費税"}):
+            with self.subTest(changed=changed), self.assertRaises(ValueError):
+                validate_input({**data, **changed}, {}, self.style, self.root)
+
+    def test_v4_renders_short_normal_and_maximum_copy(self):
+        available = subprocess.run(
+            ["node", "-e", "require('playwright')"], capture_output=True, text=True).returncode == 0
+        if not available:
+            self.skipTest("Playwright is not installed")
+        style = yaml.safe_load((ROOT / "config/thumbnail_style.yaml").read_text())
+        cases = [
+            {"design": "v4", "topic": "消費税率", "after": "赤字", "band": "家計直撃"},
+            {"design": "v4", "topic": "食料品の消費税", "before": "8%", "after": "1%",
+             "mark": "？", "band": "年収別にいくら変わる？", "tag": "参院で審議中"},
+            {"design": "v4", "topic": "半導体工場の大型建設計画", "before": "123.4%",
+             "after": "1234兆円", "mark": "！", "band": "スマホの頭脳は誰がいつ作るの",
+             "tag": "12/4起工式"},
+        ]
+        for index, data in enumerate(cases):
+            with self.subTest(index=index):
+                payload = validate_input(data, {}, style)
+                output = self.root / f"v4-{index}.png"
+                render(payload, output)
+                verify_png(output)
+
     def test_v3_face_areas_follow_character_order(self):
         data = {
             **self.data,
