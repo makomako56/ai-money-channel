@@ -1,0 +1,53 @@
+{
+  "main_text": "グループLINEに\nAIが参加!?",
+  "sub_text": "LINEヤフー",
+  "character": "mirai",
+  "expression": "驚き",
+  "accent": "#e5322d",
+  "lines": [
+    {
+      "segments": [
+        {
+          "text": "グループLINEに"
+        }
+      ]
+    },
+    {
+      "segments": [
+        {
+          "text": "AIが参加!?",
+          "color": "#ffe14a"
+        }
+      ]
+    },
+    {
+      "segments": [
+        {
+          "text": "未読を"
+        },
+        {
+          "text": "まとめてくれる",
+          "color": "#ff3d8b"
+        }
+      ]
+    },
+    {
+      "segments": [
+        {
+          "text": "LINEヤフー",
+          "color": "#ffa94a"
+        }
+      ]
+    }
+  ],
+  "characters": [
+    {
+      "character": "mirai",
+      "expression": "ドヤ顔"
+    },
+    {
+      "character": "hinata",
+      "expression": "驚き"
+    }
+  ]
+}
